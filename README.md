@@ -12,11 +12,11 @@
 
 存储单元使用了紧凑的**8T方案**，省去了单独的读出逻辑，减少了总晶体管数量与信号数量。
 
-<img src="image-20250529155821418.png" alt="image-20250529155821418" style="zoom:50%;" />
+<img src="images/image-20250529155821418.png" alt="image-20250529155821418" style="zoom:50%;" />
 
 进一步地，引入了**ping-pong**结构，阵列具有偶数行，通过设计行选择逻辑，可以实现**并行的权重写入与MAC操作**。行选择信号由读字线驱动器（RWLDRV）产生，并通过RWLB传递给OAI。
 
-<img src="image-20250529160824278.png" alt="image-20250529160824278" style="zoom:50%;" />
+<img src="images/image-20250529160824278.png" alt="image-20250529160824278" style="zoom:50%;" />
 
 具体而言，该结构采用了**2个8T cell和1个OAI**：
 
@@ -31,7 +31,7 @@
 
 这里设置m = 16, n = 8，搭建了8banks * 24b * 2rows的存算一体阵列，结构如下：
 
-<img src="image-20250529210830448.png" alt="image-20250529210830448" style="zoom:67%;" />
+<img src="images/image-20250529210830448.png" alt="image-20250529210830448" style="zoom:67%;" />
 
 阵列的输入输出信号如下：
 
@@ -46,7 +46,7 @@ module cim_array(
 
 ## 2. 电路架构
 
-<img src="image-20250529150208000.png" alt="image-20250529150208000" style="zoom:80%;" />
+<img src="images/image-20250529150208000.png" alt="image-20250529150208000" style="zoom:80%;" />
 
 DCIM支持**12/24b XIN**和**12/24b W**的MAC，具有16个输出通道（m = 16）。
 
@@ -208,7 +208,7 @@ module top(
 
 Library内模块如下：
 
-<img src="image-20250603180747942.png" alt="image-20250603180747942" style="zoom: 67%;" />
+<img src="images/image-20250603180747942.png" alt="image-20250603180747942" style="zoom: 67%;" />
 
 - **8T_cell**：存储1-bit数据
 
@@ -218,35 +218,35 @@ Library内模块如下：
 
 Instance：NMOS（n12ll）, PMOS（p12ll）
 
-![28269be8802d3bc250f39d6c05911785](28269be8802d3bc250f39d6c05911785.png)
+![28269be8802d3bc250f39d6c05911785](images/28269be8802d3bc250f39d6c05911785.png)
 
 - **cim_bank（24-bit）**：存储24bit数据
 
-![da0bb8384c9dc588d66ead137d073e49](da0bb8384c9dc588d66ead137d073e49.png)
+![da0bb8384c9dc588d66ead137d073e49](images/da0bb8384c9dc588d66ead137d073e49.png)
 
 - **cim_row（8banks）**：存储8*24b数据
 
-![1d8693a7dfe3ef930f9728dd7c5d46de](1d8693a7dfe3ef930f9728dd7c5d46de.png)
+![1d8693a7dfe3ef930f9728dd7c5d46de](images/1d8693a7dfe3ef930f9728dd7c5d46de.png)
 
 - **cim_array（2rows）**：存储2\*8\*24b数据
 
-![image-20250603171238848](image-20250603171238848.png)
+![image-20250603171238848](images/image-20250603171238848.png)
 
 - **cim_macro（array+digit）**：完成2rows可配置的8\*24b数据的存储与计算
 
-![image-20250603180646198](image-20250603180646198.png)
+![image-20250603180646198](images/image-20250603180646198.png)
 
 - **cim_top（csdrv+8macros）**：完整电路顶层
 
 该部分在例化16个macro的同时，增加了片选信号输入与驱动
 
-![image-20250603180125831](image-20250603180125831.png)
+![image-20250603180125831](images/image-20250603180125831.png)
 
 接口设置如下，通过CS与WA信号确定要写入的
 
 也可以改变D的位宽，将权重写入形式修改为整行输入
 
-<img src="image-20250603180412593.png" alt="image-20250603180412593" style="zoom: 67%;" />
+<img src="images/image-20250603180412593.png" alt="image-20250603180412593" style="zoom: 67%;" />
 
 ## 4. 后端设计（未实现）
 
